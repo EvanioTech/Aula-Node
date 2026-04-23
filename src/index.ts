@@ -1,21 +1,17 @@
 
 import express, {type Request, type Response}  from 'express';
 import UserController from './controllers/UserController.js';
+import router from './routes.js';
 
 
 const userController = new UserController();
 const server = express();
 
 server.use(express.json());
+server.use(router);
 
-
-server.get('/', (req :Request, res :Response) => {
-    
-  res.status(200).json({message: 'Dio Bank Api'});
-});
-
-server.post('/user', (req :Request, res :Response) => {
-    userController.createUser(req, res);
+server.get('/', (req: Request, res: Response) => {
+    return res.status(200).json({message: 'DioBank API is running'});
 });
 
 

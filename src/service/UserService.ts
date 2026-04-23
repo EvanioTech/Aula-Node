@@ -3,14 +3,17 @@
 const db = [
     {
         name: 'John Doe',
-        age: '31',
+        email: 'john.doe@example.com',
     }
 ]
 
 class UserService {
-    createUser(name: string, age: string) {
-        db.push({ name, age });
+    createUser(name: string, email: string) {
+        db.push({ name, email });
         console.log(db);
+    }
+    getAllUsers =() => {
+        return db;
     }
 }
 
