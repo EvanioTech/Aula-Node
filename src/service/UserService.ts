@@ -1,4 +1,7 @@
-
+ export interface User {
+    name: string;
+    email: string;
+}
 
 const db = [
     {
@@ -8,12 +11,17 @@ const db = [
 ]
 
 class UserService {
+    bd: User []
+
+    constructor(database: User[] = db) {
+        this.bd = database;
+    }
     createUser(name: string, email: string) {
-        db.push({ name, email });
-        console.log(db);
+        this.bd.push({ name, email });
+        console.log(this.bd);
     }
     getAllUsers =() => {
-        return db;
+        return this.bd;
     }
 }
 

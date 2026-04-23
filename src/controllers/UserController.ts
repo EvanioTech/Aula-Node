@@ -6,6 +6,12 @@ import UserService from '../service/UserService.js';
 
 
 class UserController {
+
+    userService: UserService;
+
+    constructor() {
+        this.userService = new UserService();
+    }
     createUser(req: Request, res: Response) {
         const userService = new UserService(); 
         // service tem que ser instanciado dentro da minha class de controle
